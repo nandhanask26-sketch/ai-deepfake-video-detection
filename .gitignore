@@ -1,9 +1,14 @@
-# Virtual Environment
+# Virtual environments
 venv/
 */venv/
 .venv/
 
-# Local Hugging Face checkout and legacy Streamlit config folder
+# Environment variables & secrets
+.env
+.env.*
+kaggle.json
+
+# Local Hugging Face checkout and legacy Streamlit folder
 /deepfake-detector/
 /streamlit/
 
@@ -13,24 +18,33 @@ __pycache__/
 *.pyo
 *.pyd
 
-# OS-specific files
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS & IDE files
 .DS_Store
 Thumbs.db
-
-# IDE specific files (add if you use VSCode, PyCharm etc.)
 .vscode/
 .idea/
 
-# --- IMPORTANT: Exclude Large Model Files ---
-# Prevents uploading the large model weights directly to Git.
-# Users will need to download separately or train their own.
+# Model checkpoints & large artifacts (excluded from Git)
 *.pth
+*.pt
+*.onnx
+*.bin
+*.safetensors
 
-# DFDC-derived sample videos are kept local and not redistributed from this repo.
+# Datasets & preprocessed sequence arrays
+deepfake_data/
+processed_sequences/
 test_videos/
+*.npy
+*.npz
+*.zip
 
-# Temporary files potentially created by app.py
+# Temporary files & logs
 temp_*.mp4
 temp_*.avi
 temp_*.mov
 temp_*.mkv
+*.log
